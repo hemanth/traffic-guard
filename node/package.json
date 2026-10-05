@@ -1,6 +1,6 @@
 {
   "name": "traffic-guard",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "High-throughput traffic and attack defense gate with zero required dependencies, wire-order analysis, and TypeSafe System One acceleration.",
   "type": "module",
   "main": "dist/index.cjs",
@@ -46,9 +46,9 @@
     "@typesafe-ai/sdk": "^0.6.0"
   },
   "devDependencies": {
-    "@types/node": "^22.13.9",
+    "@types/node": "^26.6.4",
     "@typesafe-ai/sdk": "^0.6.0",
-    "esbuild": "^0.25.0",
-    "typescript": "^5.8.2"
+    "esbuild": "^0.28.2",
+    "typescript": "^5.8.3"
   }
 }
