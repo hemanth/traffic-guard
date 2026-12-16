@@ -4,7 +4,7 @@ build-backend = "flit_core.buildapi"
 
 [project]
 name = "traffic-guard"
-version = "0.1.0"
+version = "0.1.1"
 description = "High-throughput traffic and attack defense gate with zero required dependencies and TypeSafe System One acceleration."
 readme = "README.md"
 authors = [

@@ -19,7 +19,7 @@ from .middleware import BotGateMiddleware, TrafficGuardMiddleware
 from .normalizer import NormalizedRequest, RequestContext, check_header_order_anomaly, normalize_request
 from .policy import DEFAULT_POLICIES, BotGateDecision, GatePolicy, TrafficDecision, evaluate_decision, resolve_policy
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 _default_guard: TrafficGuard | None = None
 
