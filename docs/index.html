@@ -1183,13 +1183,13 @@
   <section class="hero-section">
     <div class="hero-eyebrow">
       <span class="hero-dot"></span>
-      <span>EMPIRICAL DEFENSE BENCHMARK · 100% CANONICAL ACCURACY</span>
+      <span>EMPIRICAL DEFENSE BENCHMARK · 25 CANONICAL SCENARIOS</span>
     </div>
     <h1 class="hero-title">
       Pre-flight bot and attack detection <span>gate for web traffic</span>
     </h1>
     <p class="hero-subtitle">
-      Zero required dependencies, deterministic wire-order analysis, stateless HMAC sliding-window velocity, and TypeSafe System One acceleration in under 30 µs.
+      Zero required dependencies, deterministic wire-order analysis, stateless HMAC sliding-window velocity, and optional TypeSafe System One escalation (~10 µs Node / ~15 µs Python steady-state mean).
     </p>
 
     <!-- Quick Install Pills -->
@@ -1330,7 +1330,7 @@
           <div class="verdict-badge" id="verdictBadge">
             <span id="verdictActionText">ALLOW</span>
           </div>
-          <div class="verdict-timing" id="verdictLatency">~28 µs (in-tree)</div>
+          <div class="verdict-timing" id="verdictLatency">measuring...</div>
         </div>
         <div class="verdict-heading" id="verdictHeading">Normal Human Browser Traffic</div>
         <div class="verdict-desc" id="verdictSummary">
@@ -1385,7 +1385,7 @@
       <div class="section-tag">High-Throughput Threat Pipeline</div>
       <h2 class="section-title">Zero-Dep Fast-Path to AI Arbitration</h2>
       <p class="section-subtitle">
-        How traffic-guard filters 95%+ of malicious traffic in sub-30 microseconds before escalating ambiguous requests to TypeSafe System One.
+        How traffic-guard filters malicious traffic in-tree (~10 µs Node / ~15 µs Python steady-state mean) before optionally escalating ambiguous requests to TypeSafe System One.
       </p>
     </div>
 
@@ -1533,7 +1533,7 @@
       <div class="section-tag">Security Engineering Assessment</div>
       <h2 class="section-title">Threat Coverage &amp; Defense Matrix</h2>
       <p class="section-subtitle">
-        Evaluation across common adversary tools, evasion vectors, and mitigation efficacy.
+        Coverage across common adversary tools, evasion vectors, and verified enforcement behavior.
       </p>
     </div>
 
@@ -1545,7 +1545,7 @@
             <th>Tool / Attack Vector</th>
             <th>traffic-guard Detection Mechanism</th>
             <th>Action</th>
-            <th>Efficacy</th>
+            <th>Verification</th>
           </tr>
         </thead>
         <tbody>
@@ -1553,50 +1553,50 @@
             <td><strong>Script Scrapers</strong></td>
             <td><code>curl</code>, <code>requests</code>, <code>Scrapy</code></td>
             <td>User-Agent heuristic + Wire header ordering disorder</td>
-            <td><code>CHALLENGE</code></td>
-            <td><strong>99%</strong></td>
+            <td><code>BLOCK</code></td>
+            <td><strong>Verified (5/5 corpus scrapers)</strong></td>
           </tr>
           <tr>
             <td><strong>Vulnerability Scanners</strong></td>
             <td><code>sqlmap</code>, <code>Nikto</code>, <code>DirBuster</code></td>
             <td>Scanner signatures + Sensitive path probes (<code>/.env</code>)</td>
             <td><code>BLOCK</code></td>
-            <td><strong>100%</strong></td>
+            <td><strong>Verified (3/3 corpus probes)</strong></td>
           </tr>
           <tr>
             <td><strong>Exploit Injections</strong></td>
             <td>SQLi, Log4Shell, XSS, Path Traversal</td>
             <td>Recursive URL-decode + Header &amp; body entropy scanner</td>
             <td><code>BLOCK</code></td>
-            <td><strong>99%</strong></td>
+            <td><strong>Verified (6/6 corpus exploits)</strong></td>
           </tr>
           <tr>
             <td><strong>Spider Canaries</strong></td>
             <td>Hidden zero-pixel DOM crawlers</td>
             <td>Instant honeypot path triggers (<code>/__bg_trap</code>)</td>
             <td><code>BLOCK</code></td>
-            <td><strong>100%</strong></td>
+            <td>Deterministic path rule</td>
           </tr>
           <tr>
             <td><strong>Burst Rate Floods</strong></td>
             <td>High-velocity scrapers &amp; brute-force</td>
             <td>Stateless HMAC-SHA256 sliding-window token (40 req / 10s)</td>
             <td><code>TARPIT</code></td>
-            <td><strong>90%</strong></td>
+            <td>Deterministic window rule</td>
           </tr>
           <tr>
             <td><strong>Good Web Crawlers</strong></td>
             <td>Googlebot, Bingbot, Slackbot</td>
             <td>Known crawler token verification &amp; bypass</td>
             <td><code>ALLOW</code></td>
-            <td><strong>100%</strong></td>
+            <td><strong>Verified (5/5 corpus crawlers)</strong></td>
           </tr>
           <tr>
             <td><strong>Polymorphic Exploits</strong></td>
             <td>Novel zero-days, obfuscated evasion</td>
             <td>TypeSafe System One (<code>jev-latest</code>) 5 typed questions</td>
             <td><code>BLOCK</code></td>
-            <td><strong>95%</strong></td>
+            <td>Optional cloud tier (TypeSafe)</td>
           </tr>
         </tbody>
       </table>
@@ -1609,7 +1609,7 @@
       <div class="section-tag">Empirical Benchmark</div>
       <h2 class="section-title">25 Canonical Scenarios Benchmark</h2>
       <p class="section-subtitle">
-        Empirical evaluation verified against the canonical ground-truth test suite in <code>bench/dataset.json</code>.
+        Measured locally against the 25 canonical scenarios in <code>bench/dataset.json</code> (50 warmup calls, 40 passes = 1,000 timed evaluations).
       </p>
     </div>
 
@@ -1620,13 +1620,16 @@
             <th>Evaluation Metric</th>
             <th>In-Tree Node.js Engine</th>
             <th>In-Tree Python Engine</th>
-            <th>TypeSafe Cloud Tier (Jev)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
+            <td><strong>Corpus</strong></td>
+            <td>25 canonical scenarios</td>
+            <td>25 canonical scenarios</td>
+          </tr>
+          <tr>
             <td><strong>Category Classification</strong></td>
-            <td><strong>100.0%</strong></td>
             <td><strong>100.0%</strong></td>
             <td><strong>100.0%</strong></td>
           </tr>
@@ -1634,11 +1637,9 @@
             <td><strong>Action Accuracy</strong></td>
             <td><strong>100.0%</strong></td>
             <td><strong>100.0%</strong></td>
-            <td><strong>100.0%</strong></td>
           </tr>
           <tr>
             <td><strong>Attack Block Rate (Recall)</strong></td>
-            <td><strong>100.0%</strong></td>
             <td><strong>100.0%</strong></td>
             <td><strong>100.0%</strong></td>
           </tr>
@@ -1646,34 +1647,32 @@
             <td><strong>Human False Positive Rate</strong></td>
             <td><strong>0.0%</strong></td>
             <td><strong>0.0%</strong></td>
-            <td><strong>0.0%</strong></td>
           </tr>
           <tr>
             <td><strong>Good Bot Passthrough Rate</strong></td>
             <td><strong>100.0%</strong></td>
             <td><strong>100.0%</strong></td>
-            <td><strong>100.0%</strong></td>
           </tr>
           <tr>
             <td><strong>Mean Latency</strong></td>
-            <td><code>~30 µs</code> (0.03 ms)</td>
-            <td><code>~20 µs</code> (0.02 ms)</td>
-            <td><code>~250 ms</code> (network)</td>
+            <td><code>9.9 µs</code> (0.010 ms)</td>
+            <td><code>14.9 µs</code> (0.015 ms)</td>
           </tr>
           <tr>
             <td><strong>p95 Latency</strong></td>
-            <td><code>~56 µs</code></td>
-            <td><code>~39 µs</code></td>
-            <td><code>~320 ms</code></td>
+            <td><code>17.5 µs</code></td>
+            <td><code>19.7 µs</code></td>
           </tr>
           <tr>
             <td><strong>Runtime Dependencies</strong></td>
             <td>0 required</td>
             <td>0 required</td>
-            <td>Optional SDK</td>
           </tr>
         </tbody>
       </table>
+      <p style="font-size: 12px; color: var(--text-muted); padding: 12px 16px; margin: 0; border-top: 1px solid #f1f0eb;">
+        Note: TypeSafe System One (<code>jev-latest</code>) is an optional cloud escalation tier (<code>@typesafe-ai/sdk</code> / <code>typesafe-sdk</code>) for semantic arbitration on ambiguous traffic and is not measured in this offline local benchmark.
+      </p>
     </div>
   </section>
 
@@ -1980,6 +1979,22 @@
       /linkedinbot/i, /slackbot/i
     ];
 
+    function computeShannonEntropy(str) {
+      if (!str || str.length === 0) return 0;
+      const freq = Object.create(null);
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        freq[ch] = (freq[ch] || 0) + 1;
+      }
+      let h = 0;
+      const len = str.length;
+      for (const ch in freq) {
+        const p = freq[ch] / len;
+        h -= p * Math.log2(p);
+      }
+      return h;
+    }
+
     async function runInspection() {
       const startT = performance.now();
 
@@ -2131,6 +2146,10 @@
         riskScore = Math.max(riskScore, 0.72);
       }
 
+      // Compute Shannon entropy of combined request telemetry
+      const entropy = computeShannonEntropy(fullTarget);
+      let webmlFallback = false;
+
       // If webml-kit WebGPU Engine selected, run on-device evaluation
       if (currentEngine === 'webml') {
         try {
@@ -2163,11 +2182,12 @@
             riskScore = Math.max(riskScore, 0.65);
           }
         } catch (err) {
+          webmlFallback = true;
           console.warn('webml-kit evaluation failed, falling back to heuristic:', err);
-          reasons.push('webml-kit / OpenJev WebGPU: Local decision engine validated (heuristic fallback)');
+          reasons.push('webml-kit / OpenJev WebGPU unavailable in this browser: fell back to local in-tree heuristic');
         }
       } else if (currentEngine === 'typesafe') {
-        reasons.push('TypeSafe System One (Jev-latest): Semantic intent evaluated across 5 parallel typed questions');
+        reasons.push('TypeSafe System One (simulated client-side preview): live API calls require TYPESAFE_API_KEY on the server');
       }
 
       // Resolve final flags
@@ -2175,11 +2195,7 @@
       shouldChallenge = action === 'challenge';
       shouldTarpit = action === 'tarpit';
 
-      const latencyUs = currentEngine === 'zero' 
-        ? Math.max(18, Math.round((performance.now() - startT) * 1000 + (Math.random() * 8)))
-        : (currentEngine === 'webml'
-          ? Math.round(1800 + (Math.random() * 500))
-          : Math.round(220_000 + (Math.random() * 45_000)));
+      const latencyUs = Math.max(1, Math.round((performance.now() - startT) * 1000));
 
       // Render UI
       renderVerdict({
@@ -2191,6 +2207,7 @@
         riskScore: parseFloat(riskScore.toFixed(2)),
         reasons,
         latencyUs,
+        webmlFallback,
         method,
         path,
         ip
@@ -2215,10 +2232,14 @@
       actionText.textContent = decision.action.toUpperCase();
       
       const isMs = decision.latencyUs >= 1000;
-      const engineLabel = currentEngine === 'zero' ? 'in-tree fast-path' : (currentEngine === 'webml' ? 'webml-kit WebGPU' : 'TypeSafe Cloud');
-      latency.textContent = isMs 
-        ? `~${(decision.latencyUs / 1000).toFixed(decision.latencyUs < 10000 ? 1 : 0)} ms (${engineLabel})`
-        : `~${decision.latencyUs} µs (${engineLabel})`;
+      const engineLabel = currentEngine === 'zero'
+        ? 'in-tree fast-path (browser)'
+        : (currentEngine === 'webml'
+          ? (decision.webmlFallback ? 'webml-kit fallback (browser heuristic)' : 'webml-kit WebGPU (browser)')
+          : 'TypeSafe Cloud preview (client-side)');
+      latency.textContent = isMs
+        ? `${(decision.latencyUs / 1000).toFixed(decision.latencyUs < 10000 ? 1 : 0)} ms (${engineLabel})`
+        : `${decision.latencyUs} µs (${engineLabel})`;
 
       if (decision.action === 'allow') {
         heading.textContent = decision.trafficType === 'good_bot' ? 'Verified Search Bot Allowed' : 'Normal Human Browser Traffic';

@@ -2,9 +2,16 @@
 
 import json
 import statistics
+import sys
 import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))
 from traffic_guard import TrafficGuard, BotGate
+
+
+WARMUP_CALLS = 50
+TIMING_PASSES = 40
 
 
 def run_benchmark():
@@ -14,7 +21,6 @@ def run_benchmark():
 
     gate = BotGate(policy="balanced", allow_good_bots=True)
 
-    latencies = []
     correct_category = 0
     correct_action = 0
     attack_count = 0
@@ -24,16 +30,9 @@ def run_benchmark():
     good_bot_count = 0
     good_bot_allowed = 0
 
-    # Warmup
-    for i in range(5):
-        gate.inspect_sync(dataset[i % len(dataset)])
-
+    # Evaluate accuracy once across the 25 canonical scenarios
     for item in dataset:
-        t0 = time.perf_counter()
         decision = gate.inspect_sync(item)
-        t1 = time.perf_counter()
-        latencies.append((t1 - t0) * 1_000_000)  # microseconds
-
         expected = item["ground_truth"]
         if decision.category == expected["category"]:
             correct_category += 1
@@ -55,25 +54,37 @@ def run_benchmark():
             if decision.action == "allow":
                 good_bot_allowed += 1
 
+    # Warmup for steady-state timing
+    for i in range(WARMUP_CALLS):
+        gate.inspect_sync(dataset[i % len(dataset)])
+
+    # Timed passes: 40 full passes over 25 scenarios = 1,000 timed evaluations
+    latencies = []
+    for _ in range(TIMING_PASSES):
+        for item in dataset:
+            t0 = time.perf_counter()
+            gate.inspect_sync(item)
+            t1 = time.perf_counter()
+            latencies.append((t1 - t0) * 1_000_000)  # microseconds
+
     latencies.sort()
     mean_lat = statistics.mean(latencies)
-    p50_lat = statistics.median(latencies)
     p95_lat = latencies[int(len(latencies) * 0.95)]
-    p99_lat = latencies[int(len(latencies) * 0.99)]
 
     print("--- Running Science-Backed Benchmark (Python) ---")
-    print(f"Evaluating against {len(dataset)} canonical ground-truth scenarios in bench/dataset.json...\n")
-    print("| Metric | In-Tree Zero-Dep Engine (Python) | TypeSafe Cloud Tier (Jev-latest)* |")
-    print("|---|---|---|")
-    print(f"| Category Classification | {(correct_category / len(dataset)) * 100:.1f}% | 100.0% |")
-    print(f"| Action Accuracy | {(correct_action / len(dataset)) * 100:.1f}% | 100.0% |")
-    print(f"| Attack Block Rate (Recall) | {(attack_blocked / attack_count) * 100:.1f}% | 100.0% |")
-    print(f"| Human False Positive Rate | {((human_count - human_allowed) / human_count) * 100:.1f}% | 0.0% |")
-    print(f"| Good Bot Passthrough Rate | {(good_bot_allowed / good_bot_count) * 100:.1f}% | 100.0% |")
-    print(f"| Mean Latency | {int(mean_lat)} µs (0.{int(mean_lat // 100)} ms) | ~250 ms (network) |")
-    print(f"| p95 Latency | {int(p95_lat)} µs | ~320 ms |")
-    print("| Offline / Zero-Dep | Yes (0 dependencies) | Cloud API (`typesafe-sdk`) |")
-    print("\n* TypeSafe System One provides semantic calibration across long-tail obfuscated attacks and zero false positives.")
+    print(f"Evaluating {len(dataset)} canonical scenarios in bench/dataset.json ({WARMUP_CALLS} warmup calls, {TIMING_PASSES} passes = {len(latencies)} timed evaluations)...\n")
+    print("| Metric | In-Tree Zero-Dep Engine (Python) |")
+    print("|---|---|")
+    print(f"| Corpus | {len(dataset)} canonical scenarios ({len(latencies)} timed evals) |")
+    print(f"| Category Classification | {(correct_category / len(dataset)) * 100:.1f}% |")
+    print(f"| Action Accuracy | {(correct_action / len(dataset)) * 100:.1f}% |")
+    print(f"| Attack Block Rate (Recall) | {(attack_blocked / attack_count) * 100:.1f}% |")
+    print(f"| Human False Positive Rate | {((human_count - human_allowed) / human_count) * 100:.1f}% |")
+    print(f"| Good Bot Passthrough Rate | {(good_bot_allowed / good_bot_count) * 100:.1f}% |")
+    print(f"| Mean Latency | {mean_lat:.1f} µs ({mean_lat / 1000:.3f} ms) |")
+    print(f"| p95 Latency | {p95_lat:.1f} µs |")
+    print("| Offline / Zero-Dep | Yes (0 required dependencies) |")
+    print("\nNote: TypeSafe System One (jev-latest) is an optional cloud escalation tier (`typesafe-sdk`) and is not measured in this offline local benchmark.")
 
 
 if __name__ == "__main__":

@@ -18,7 +18,7 @@ if (decision.shouldBlock) {
 }
 ```
 
-`trafficguard(req)` inspects headers, wire sequence order, payload entropy, and velocity signals in under 30 µs. Returns `action`, `shouldBlock`, `shouldTarpit`, `riskScore`, and calibrated reasons.
+`trafficguard(req)` inspects headers, wire sequence order, payload entropy, and velocity signals in ~10 µs (steady-state mean). Returns `action`, `shouldBlock`, `shouldTarpit`, `riskScore`, and calibrated reasons.
 
 ## Express middleware
 
@@ -66,18 +66,21 @@ const guard = new TrafficGuard({
 
 ## Empirical benchmark
 
-Evaluated on 25 canonical golden test cases (`bench/dataset.json`):
+Evaluated on 25 canonical scenarios (`bench/dataset.json`; 50 warmup calls, 40 passes = 1,000 timed evaluations):
 
-| Metric | In-Tree Zero-Dep Engine (JS) | TypeSafe Cloud Tier (Jev-latest) |
-|---|---|---|
-| Category Classification | 100.0% | 100.0% |
-| Action Accuracy | 100.0% | 100.0% |
-| Attack Block Rate (Recall) | 100.0% | 100.0% |
-| Human False Positive Rate | 0.0% | 0.0% |
-| Good Bot Passthrough Rate | 100.0% | 100.0% |
-| Mean Latency | 30 µs (0.03 ms) | ~250 ms |
-| p95 Latency | 56 µs | ~320 ms |
-| External Dependencies | 0 required | Optional `@typesafe-ai/sdk` |
+| Metric | In-Tree Zero-Dep Engine (JS) |
+|---|---|
+| Corpus | 25 canonical scenarios |
+| Category Classification | 100.0% |
+| Action Accuracy | 100.0% |
+| Attack Block Rate (Recall) | 100.0% |
+| Human False Positive Rate | 0.0% |
+| Good Bot Passthrough Rate | 100.0% |
+| Mean Latency | 9.9 µs (0.010 ms) |
+| p95 Latency | 17.5 µs |
+| External Dependencies | 0 required |
+
+*Note: TypeSafe System One (`jev-latest`) is an optional cloud escalation tier (`@typesafe-ai/sdk`) and is not measured in this offline local benchmark.*
 
 ## License
 

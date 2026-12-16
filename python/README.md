@@ -17,7 +17,7 @@ if decision.should_block:
     return Response(status_code=403, content="Forbidden")
 ```
 
-`trafficguard(request)` inspects headers, wire sequence order, payload entropy, and velocity signals in under 25 µs. Returns `action`, `should_block`, `should_tarpit`, `risk_score`, and calibrated reasons.
+`trafficguard(request)` inspects headers, wire sequence order, payload entropy, and velocity signals in ~15 µs (steady-state mean). Returns `action`, `should_block`, `should_tarpit`, `risk_score`, and calibrated reasons.
 
 ## FastAPI / Starlette middleware
 
@@ -46,18 +46,21 @@ app.add_middleware(
 
 ## Empirical benchmark
 
-Evaluated on 25 canonical golden test cases (`bench/dataset.json`):
+Evaluated on 25 canonical scenarios (`bench/dataset.json`; 50 warmup calls, 40 passes = 1,000 timed evaluations):
 
-| Metric | In-Tree Zero-Dep Engine (Python) | TypeSafe Cloud Tier (Jev-latest) |
-|---|---|---|
-| Category Classification | 100.0% | 100.0% |
-| Action Accuracy | 100.0% | 100.0% |
-| Attack Block Rate (Recall) | 100.0% | 100.0% |
-| Human False Positive Rate | 0.0% | 0.0% |
-| Good Bot Passthrough Rate | 100.0% | 100.0% |
-| Mean Latency | 20 µs (0.02 ms) | ~250 ms |
-| p95 Latency | 39 µs | ~320 ms |
-| External Dependencies | 0 required | Optional `typesafe-sdk` |
+| Metric | In-Tree Zero-Dep Engine (Python) |
+|---|---|
+| Corpus | 25 canonical scenarios |
+| Category Classification | 100.0% |
+| Action Accuracy | 100.0% |
+| Attack Block Rate (Recall) | 100.0% |
+| Human False Positive Rate | 0.0% |
+| Good Bot Passthrough Rate | 100.0% |
+| Mean Latency | 14.9 µs (0.015 ms) |
+| p95 Latency | 19.7 µs |
+| External Dependencies | 0 required |
+
+*Note: TypeSafe System One (`jev-latest`) is an optional cloud escalation tier (`typesafe-sdk`) and is not measured in this offline local benchmark.*
 
 ## License
 
